@@ -1,5 +1,28 @@
 let humanScore = 0;
 let computerScore = 0;
+const buttons = document.querySelectorAll('.play');
+const roundText = document.querySelector('.round-text');
+const roundPara = document.createElement('p');
+const winnerDiv = document.querySelector('.winner');
+roundText.appendChild(roundPara);
+
+const scoreBoard = document.querySelector('.score');
+let score = document.createElement('p');
+
+scoreBoard.appendChild(score);
+
+const result = document.querySelector('.result');
+let resultText = document.createElement('p');
+result.appendChild(resultText);
+
+let winnerPara = document.createElement('p');
+winnerDiv.appendChild(winnerPara);
+
+const resetBtn = document.createElement('button');
+resetBtn.textContent = 'Reset';
+
+let buttonText = '';
+
 
 
 function getComputerChoice() { 
@@ -13,17 +36,15 @@ function getComputerChoice() {
     }
 };
 
-function getHumanChoice() {
-    let choice = prompt('choose rock paper or scissor');
-    choice = choice.toLowerCase().trim();
-    if(choice === 'rock') {
+function getHumanChoice(text) {
+    if(text === 'Rock') {
         return 'Rock';
-    } else if(choice === 'paper') {
+    } else if(text === 'Paper') {
         return 'Paper';
-    } else if(choice === 'scissor') {
-        return 'Scissor'
+    } else if(text === 'Scissor') {
+        return 'Scissor';
     } else {
-        return 'Invalid Choice!';
+        return ''
     }
 };
 
@@ -44,34 +65,44 @@ function playRound(humanChoice, ComputerChoice) {
             computerScore++
             return `${ComputerChoice} beats ${humanChoice}, computer wins!`
     }
-}
-
-
-
-function playGame() {
-let humanSelection = getHumanChoice();
-let computerSelection = getComputerChoice();
-console.log(playRound(humanSelection, computerSelection))
-console.log(humanScore);
-console.log(computerScore);
-
-}
+};
 
 function winner() {
-    if(humanScore > computerScore) {
-        return `Your score: ${humanScore} computer's score: ${computerScore} You won the game`;
-    } else {
-        return `Your score: ${humanScore} computer's score: ${computerScore} Computer won the game`;
+    if(humanScore === 5 || computerScore === 5){
+        if(humanScore === computerScore) {
+            return winnerPara.textContent ='it\'s a draw.'
+        } else if(humanScore > computerScore) {
+                winnerPara.textContent = `Your score is ${humanScore}, computer's score is ${computerScore} you win.`;
+                winnerDiv.appendChild(resetBtn);
+        }else {
+                winnerPara.textContent =`Computer's score is ${computerScore}, your score is ${humanScore} computer wins.`;
+                winnerDiv.appendChild(resetBtn);
+        } 
     }
-}
+};
 
-playGame();
-playGame();
-playGame();
-playGame();
-playGame();
-console.log(winner());
 
+
+buttons.forEach(button => {
+    button.addEventListener('click', (event) => {
+        buttonText = event.currentTarget.textContent;
+        let humanSelection = getHumanChoice(buttonText);
+        let computerSelection = getComputerChoice();
+        roundPara.textContent = playRound(humanSelection, computerSelection)
+        scoreBoard.textContent = `HUMAN: ${humanScore}  ||  COMPUTER: ${computerScore}`;
+        winner();
+       
+        }) 
+});
+
+resetBtn.addEventListener('click',() => {
+    roundPara.textContent = '';
+    scoreBoard.textContent = '';
+    resultText.textContent = '';
+    score.textContent = '';
+    winnerPara.textContent = '';
+    resetBtn.style.display = 'none';
+});
 
 
 
